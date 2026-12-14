@@ -2,35 +2,39 @@
    Design Tokens & Theme System (light-dark() + prefers-color-scheme fallback)
    ========================================================================== */
 :root {
-  /* Color palette — emerald/forest green with accessible contrast (4.5:1+ text, 3:1+ UI boundaries) */
-  --bg-light: #f5faf7;
-  --bg-alt-light: #eaf4ee;
+  /* Color palette — primary sky/ocean blue with subtle emerald-green secondary accents */
+  --bg-light: #f8fafc;
+  --bg-alt-light: #f1f5f9;
   --surface-light: #ffffff;
   --surface-raised-light: #ffffff;
-  --text-light: #0a1912;
-  --text-muted-light: #3b5346;
-  --border-light: #c3dcd0;
-  --border-strong-light: #7fb099;
-  --accent-light: #047857;
-  --accent-hover-light: #065f46;
-  --accent-soft-light: #d1fae5;
+  --text-light: #0f172a;
+  --text-muted-light: #475569;
+  --border-light: #cbd5e1;
+  --border-strong-light: #94a3b8;
+  --accent-light: #0369a1;
+  --accent-hover-light: #075985;
+  --accent-soft-light: #e0f2fe;
   --accent-ink-light: #ffffff;
-  --code-bg-light: #e0efe6;
+  --accent-green-light: #059669;
+  --accent-green-soft-light: #d1fae5;
+  --code-bg-light: #e2e8f0;
   --status-ok-light: #15803d;
 
-  --bg-dark: #07110d;
-  --bg-alt-dark: #0b1913;
-  --surface-dark: #0f2119;
-  --surface-raised-dark: #142b21;
-  --text-dark: #ecfdf5;
-  --text-muted-dark: #93b8a6;
-  --border-dark: #1d3b2d;
-  --border-strong-dark: #2d5944;
-  --accent-dark: #34d399;
-  --accent-hover-dark: #6ee7b7;
-  --accent-soft-dark: #0b3325;
-  --accent-ink-dark: #042016;
-  --code-bg-dark: #162e23;
+  --bg-dark: #090d16;
+  --bg-alt-dark: #0f172a;
+  --surface-dark: #111b2e;
+  --surface-raised-dark: #162238;
+  --text-dark: #f1f5f9;
+  --text-muted-dark: #94a3b8;
+  --border-dark: #334155;
+  --border-strong-dark: #475569;
+  --accent-dark: #38bdf8;
+  --accent-hover-dark: #7dd3fc;
+  --accent-soft-dark: #0c2d48;
+  --accent-ink-dark: #082f49;
+  --accent-green-dark: #34d399;
+  --accent-green-soft-dark: #0b3325;
+  --code-bg-dark: #1e293b;
   --status-ok-dark: #4ade80;
 
   /* Default light tokens (fallback when light-dark() is unsupported) */
@@ -46,10 +50,12 @@
   --accent-hover: var(--accent-hover-light);
   --accent-soft: var(--accent-soft-light);
   --accent-ink: var(--accent-ink-light);
+  --accent-green: var(--accent-green-light);
+  --accent-green-soft: var(--accent-green-soft-light);
   --code-bg: var(--code-bg-light);
   --status-ok: var(--status-ok-light);
-  --scrollbar-track: #e0efe6;
-  --scrollbar-thumb: #4b735f;
+  --scrollbar-track: #e2e8f0;
+  --scrollbar-thumb: #64748b;
 
   /* Typography */
   --font-sans:
@@ -88,10 +94,12 @@
     --accent-hover: var(--accent-hover-dark);
     --accent-soft: var(--accent-soft-dark);
     --accent-ink: var(--accent-ink-dark);
+    --accent-green: var(--accent-green-dark);
+    --accent-green-soft: var(--accent-green-soft-dark);
     --code-bg: var(--code-bg-dark);
     --status-ok: var(--status-ok-dark);
-    --scrollbar-track: #0b1913;
-    --scrollbar-thumb: #4b735f;
+    --scrollbar-track: #0f172a;
+    --scrollbar-thumb: #64748b;
   }
 }
 
@@ -130,10 +138,18 @@
       var(--accent-soft-dark)
     );
     --accent-ink: light-dark(var(--accent-ink-light), var(--accent-ink-dark));
+    --accent-green: light-dark(
+      var(--accent-green-light),
+      var(--accent-green-dark)
+    );
+    --accent-green-soft: light-dark(
+      var(--accent-green-soft-light),
+      var(--accent-green-soft-dark)
+    );
     --code-bg: light-dark(var(--code-bg-light), var(--code-bg-dark));
     --status-ok: light-dark(var(--status-ok-light), var(--status-ok-dark));
-    --scrollbar-track: light-dark(#e0efe6, #0b1913);
-    --scrollbar-thumb: light-dark(#4b735f, #7fa693);
+    --scrollbar-track: light-dark(#e2e8f0, #0f172a);
+    --scrollbar-thumb: light-dark(#64748b, #94a3b8);
   }
 }
 
@@ -315,8 +331,8 @@ p {
       transparent 65%
     ),
     radial-gradient(
-      45% 70% at 8% 92%,
-      color-mix(in oklab, var(--accent) 6%, transparent),
+      48% 72% at 8% 92%,
+      color-mix(in oklab, var(--accent-green) 8%, transparent),
       transparent 65%
     );
   border-block: 1px solid var(--border);
@@ -704,8 +720,13 @@ p {
       transparent 70%
     ),
     radial-gradient(
+      46% 52% at 64% 72%,
+      color-mix(in oklab, var(--accent-green) 11%, transparent),
+      transparent 68%
+    ),
+    radial-gradient(
       42% 48% at 14% 12%,
-      color-mix(in oklab, var(--accent) 8%, transparent),
+      color-mix(in oklab, var(--accent) 9%, transparent),
       transparent 68%
     );
 }
@@ -715,12 +736,19 @@ p {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background-image: radial-gradient(
-    circle,
-    color-mix(in oklab, var(--accent) 22%, transparent) 1px,
-    transparent 1px
-  );
-  background-size: 24px 24px;
+  background-image:
+    radial-gradient(
+      circle,
+      color-mix(in oklab, var(--accent) 22%, transparent) 1px,
+      transparent 1px
+    ),
+    radial-gradient(
+      circle,
+      color-mix(in oklab, var(--accent-green) 18%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 24px 24px, 48px 48px;
+  background-position: 0 0, 12px 12px;
   mask-image: radial-gradient(
     ellipse 88% 78% at 55% 36%,
     black 25%,
@@ -770,6 +798,7 @@ p {
   block-size: 0.55rem;
   border-radius: 50%;
   background-color: var(--status-ok);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent-green) 22%, transparent);
   flex-shrink: 0;
 }
 
@@ -842,7 +871,8 @@ p {
   border: 1px solid color-mix(in oklab, var(--accent) 34%, var(--border));
   background-color: var(--surface);
   box-shadow:
-    0 20px 38px -14px color-mix(in oklab, var(--accent) 28%, transparent),
+    0 20px 38px -14px color-mix(in oklab, var(--accent) 26%, transparent),
+    0 12px 28px -12px color-mix(in oklab, var(--accent-green) 16%, transparent),
     var(--shadow-md);
 }
 
@@ -937,9 +967,10 @@ p {
   border: 1px solid var(--border);
   background-color: var(--surface);
   background-image: linear-gradient(
-    180deg,
+    135deg,
     color-mix(in oklab, var(--accent) 4.5%, transparent) 0%,
-    transparent 45%
+    color-mix(in oklab, var(--accent-green) 3.5%, transparent) 38%,
+    transparent 65%
   );
   box-shadow: var(--shadow-sm);
   min-inline-size: 0;
@@ -951,7 +982,8 @@ p {
 .card-inner:hover {
   border-color: color-mix(in oklab, var(--accent) 52%, var(--border));
   box-shadow:
-    0 14px 28px -12px color-mix(in oklab, var(--accent) 22%, transparent),
+    0 14px 28px -12px color-mix(in oklab, var(--accent) 20%, transparent),
+    0 8px 20px -12px color-mix(in oklab, var(--accent-green) 14%, transparent),
     var(--shadow-md);
 }
 
@@ -1038,9 +1070,10 @@ p {
   border: 1px solid var(--border);
   background-color: var(--surface);
   background-image: linear-gradient(
-    180deg,
+    135deg,
     color-mix(in oklab, var(--accent) 4%, transparent) 0%,
-    transparent 50%
+    color-mix(in oklab, var(--accent-green) 3%, transparent) 42%,
+    transparent 70%
   );
   min-inline-size: 0;
 }
@@ -1077,9 +1110,10 @@ p {
   border: 1px solid var(--border);
   background-color: var(--surface);
   background-image: linear-gradient(
-    180deg,
+    135deg,
     color-mix(in oklab, var(--accent) 4%, transparent) 0%,
-    transparent 50%
+    color-mix(in oklab, var(--accent-green) 3%, transparent) 42%,
+    transparent 70%
   );
   min-inline-size: 0;
 }
@@ -1148,9 +1182,10 @@ p {
   border: 1px solid var(--border);
   background-color: var(--surface);
   background-image: linear-gradient(
-    180deg,
+    135deg,
     color-mix(in oklab, var(--accent) 4%, transparent) 0%,
-    transparent 55%
+    color-mix(in oklab, var(--accent-green) 3%, transparent) 45%,
+    transparent 75%
   );
   min-inline-size: 0;
 }
@@ -1206,9 +1241,10 @@ a.contact-value:hover {
   border: 1px solid var(--border);
   background-color: var(--surface);
   background-image: linear-gradient(
-    180deg,
+    135deg,
     color-mix(in oklab, var(--accent) 4%, transparent) 0%,
-    transparent 45%
+    color-mix(in oklab, var(--accent-green) 3.5%, transparent) 38%,
+    transparent 65%
   );
   min-inline-size: 0;
 }
