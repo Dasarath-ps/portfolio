@@ -747,8 +747,12 @@ p {
       color-mix(in oklab, var(--accent-green) 18%, transparent) 1px,
       transparent 1px
     );
-  background-size: 24px 24px, 48px 48px;
-  background-position: 0 0, 12px 12px;
+  background-size:
+    24px 24px,
+    48px 48px;
+  background-position:
+    0 0,
+    12px 12px;
   mask-image: radial-gradient(
     ellipse 88% 78% at 55% 36%,
     black 25%,
@@ -798,7 +802,8 @@ p {
   block-size: 0.55rem;
   border-radius: 50%;
   background-color: var(--status-ok);
-  box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent-green) 22%, transparent);
+  box-shadow: 0 0 0 4px
+    color-mix(in oklab, var(--accent-green) 22%, transparent);
   flex-shrink: 0;
 }
 
@@ -1328,16 +1333,13 @@ a.contact-value:hover {
 }
 
 .back-to-top {
-  display: inline-flex;
+  display: flex;
+  flex-direction: column;
   align-items: center;
   min-block-size: var(--target-size);
   color: var(--accent);
   font-weight: 600;
   text-decoration: none;
-}
-
-.back-to-top:hover {
-  text-decoration: underline;
 }
 
 /* ==========================================================================
